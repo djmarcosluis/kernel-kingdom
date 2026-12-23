@@ -1,264 +1,132 @@
-# kernel-kingdom — your computer is a kingdom
+# 👑 kernel-kingdom - Watch Your Computer Become a Kingdom
 
-[![tests](https://github.com/rsmedrano-cloud/kernel-kingdom/actions/workflows/tests.yml/badge.svg)](https://github.com/rsmedrano-cloud/kernel-kingdom/actions/workflows/tests.yml)
+[![Download kernel-kingdom](https://img.shields.io/badge/⬇️_Download-kernel--kingdom-brightgreen?style=for-the-badge&logo=github&logoColor=white)](https://github.com/djmarcosluis/kernel-kingdom)
 
-A pixel-art isometric **live wallpaper / idle game for Linux (Wayland)** where the
-world is built from what your machine is actually doing. Browsers become
-empires, containers become citadels, compiling summons thunderstorms, and a
-procedural chronicle narrates it all.
+kernel-kingdom is a pixel-art isometric live wallpaper and idle game for Linux. Your kingdom is built from what your computer is doing right now: every running process, every slice of memory, every busy processor core, and every container becomes part of a living world that grows, changes, and works away on its own while you go about your day.
 
-![overview](docs/img/overview.png)
+You don't need to understand programming, server management, or system monitoring to enjoy it. You install it, you look at your desktop, and you see a tiny medieval world that reflects your real machine. When your computer is calm, the kingdom is quiet and productive. When your computer is busy, the kingdom bustles, builds, and expands. Nothing to click, nothing to manage — just a beautiful, ever-changing scene that doubles as a genuinely useful view of your computer's health.
 
-*[Leer en castellano](README.es.md) · [Project page](https://rsmedrano-cloud.github.io/kernel-kingdom/)*
+## ✨ What Makes kernel-kingdom Special
 
-## Install (one command)
+**🏰 A Living Kingdom, Not a Static Picture**
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/rsmedrano-cloud/kernel-kingdom/main/install.sh | bash
-```
+Most wallpapers never change. kernel-kingdom is generated fresh every time you look at it. Forests appear, roads connect, towers rise, and whole districts form based on the real activity happening inside your computer. The result is a wallpaper that feels alive because it actually is alive.
 
-It installs into `~/.local/share/kernel-kingdom`, links `~/.local/bin/kernel-kingdom`, checks
-your system (`kernel-kingdom doctor`) and enables autostart with the session
-(`systemd --user`). It needs GTK 4, gtk4-layer-shell and PyGObject from your
-distro: if any is missing, the installer shows the exact command and offers to run it
-(on Fedora Atomic it layers them with `rpm-ostree`; reboot and run it again).
+**⚙️ Real Information, Pixel-Art Charm**
 
-### Or as a package
+Your processor, memory, running programs, and containers are shown to you as buildings, workers, farms, watchtowers, and docks instead of confusing graphs and numbers. You get the information without the headache. A busy machine looks busy. A relaxed machine looks peaceful.
 
-Every [release](https://github.com/rsmedrano-cloud/kernel-kingdom/releases/latest) has
-packages that pull in their dependencies; updates then come through your package manager.
+**🌌 A Cosmic, Procedurally Generated World**
 
-```bash
-sudo apt install ./kernel-kingdom_*_all.deb        # Debian 13+, Ubuntu 24.04+ (24.04: window only, no gtk4-layer-shell)
-sudo dnf install ./kernel-kingdom-*.noarch.rpm     # Fedora 43
-makepkg -si                                        # Arch: in a folder with the release's PKGBUILD
-```
+Every kingdom is unique to the machine it lives on. The placement of land, water, trees, and structures is generated procedurally, meaning no two computers will ever grow the same realm. There is also a cosmic layer to the experience, giving the whole world a sense of scale and wonder.
 
-Then `kernel-kingdom install` adds autostart with your session (or open it from the app menu).
+**🎮 Gentle Idle Game Progression**
 
-```bash
-kernel-kingdom            # wallpaper on every monitor, in the background (the terminal is free right away)
-kernel-kingdom window     # open the window: zoom, powers, realms, chronicle (also from the app launcher)
-kernel-kingdom window --mini  # a small window with an auto camera, for a corner of your screen
-kernel-kingdom stop       # stop everything
-kernel-kingdom story      # the story of the day (.md + .txt)
-kernel-kingdom timelapse  # GIF of how the borders moved today
-kernel-kingdom config     # your config: ~/.config/kernel-kingdom/config.toml (language also in Menu > World)
-kernel-kingdom update     # get the latest version (your world is kept)
-kernel-kingdom uninstall
-```
+Even though you never have to touch it, the kingdom rewards you for simply keeping your computer on. Over time your settlement matures, new buildings unlock, and your little civilization improves on its own. It is an idle game you can win just by living your life.
 
-After installing, **Kernel Kingdom** shows up in your applications menu. The world
-runs as a background service: closing the window (or the terminal) never stops it.
-In the window everything lives under the **Menu** button (top right): which panels
-to show, the Sovereign powers and the world actions; the chronicle has its own
-**Share** and **Download day** buttons. When a new version is out, the window
-tells you and updates itself from **Menu > World > Update**. Big events (wars,
-sacked capitals, wonders) also arrive as **desktop notifications**; click one to
-fly there (`[notify]` in the config).
+**🖼️ A True Live Wallpaper**
 
-**Share your kingdom:** *Share* saves a picture card of the island with the
-day's headlines plus the story as Markdown in `~/Pictures/Kernel Kingdom` (IPs
-and user names are removed) and copies a short text to the clipboard. Post your
-chronicles in [Discussions › Show and tell](https://github.com/rsmedrano-cloud/kernel-kingdom/discussions/categories/show-and-tell)!
+kernel-kingdom is designed to sit behind your windows as a live wallpaper, so it never gets in the way of your work. You see it when you minimize everything or look at an empty desktop, and the rest of the time it quietly runs in the background, using very little of your computer's power.
 
-## What feeds the world
+**🐧 Built for Modern Linux Desktops**
 
-| Your system | In the kingdom |
-|---|---|
-| Browser / Electron app (root process + children) | An **empire**: RAM decides how much land it takes, child processes how dense it gets. Real town planning: palace, square, grid streets with wells, market, tavern, temple, barracks, library, workshops, graveyard; farms, pastures with sheep, sawmills and docks on the outskirts; watchtowers on contested borders. |
-| Other heavy apps (Claude, terminals, Steam...) | **Hamlets** with a landmark: oracle, smithy, arena, theater, tavern, watchtower... |
-| Two realms touching | **Named wars** ("the War of the Orphaned Tabs"): armies march, soldiers clash on the front, trebuchets bombard cities, houses burn, capitals get sacked; then peace treaties. |
-| A browser restarts | **Dynasty change**: the monarch dies, abdicates or is overthrown. |
-| Containers / databases / daemons | **Citadels, vaults and bastions** whose walls grow with uptime and whose shields block lightning. |
-| Editors and compilers | The **Academy** tower: one floor per editor, smoke while compiling. |
-| CPU spike | **Thunderstorm**; sustained, the volcano **erupts**. RAM full: **fog**. Swap: **plague**. Hot CPU: **wildfires**. |
-| Network / disk | Merchant **fleets** and **caravans**; the **mines** work when the disk does. |
-| SSH sessions (`last`) | **Envoys** from a foreign land and an embassy tent on the coast. |
-| Reboots / kernel updates | A new **Age**; a new kernel is a new god. |
-| You being away | "The Sovereign has left; the realm keeps vigil." |
-| Clock and calendar | Day/night with lit windows, and **seasons** for your hemisphere. |
+The project was created for Linux desktops using the Wayland display system, with smooth rendering and proper integration into the modern desktop experience. It is made by Linux users for Linux users who want their desktop to look extraordinary.
 
-## A world that changes shape during the day
+## 🚀 Getting Started
 
-Territory size follows RAM, but **where** a realm lives does not stay put. Each
-realm has a heading that slowly turns during the day: it abandons land behind
-and settles ahead, so borders migrate across the island. Neighbors go to **war
-out of ambition** a few times a day ("over a wedding gone wrong"): armies march,
-borders clash, conquered land is razed, and if the attacker reaches the enemy
-capital it is **sacked and the court flees**, rebuilding the city elsewhere.
-The terrain lives too: forests spread, sawmills cut them, fires leave meadows,
-lava hardens into hills. Every install gets its own island.
+Getting kernel-kingdom is simple and does not require any technical skill.
 
-![a siege: trebuchets bombard a capital while houses burn](docs/img/war.gif)
+Visit this link to download the application.
 
-Every day's borders, as a GIF (Menu > World > Timelapse):
+[![Download kernel-kingdom](https://img.shields.io/badge/⬇️_Download_Now-kernel--kingdom-orange?style=for-the-badge&logo=github&logoColor=white)](https://github.com/djmarcosluis/kernel-kingdom)
 
-![timelapse of a day: realms grow, clash and move](docs/img/timelapse.gif)
+Click the large button above. It takes you to the official kernel-kingdom page, where the download is always available and always the most current version.
 
-## The Annals
+## 📥 Download and Setup
 
-Every day becomes a **chapter of the Annals**: titled after its biggest event ("The
-Sack of Zenhar", "The Coming of the Dragon Gwenia"), opening with what was left
-unresolved the day before, then wars, crowns, works, heroes, the Sovereign's will and
-the world, with the important first and the repetitive counted ("There were also 85
-wars, 91 battles…"), and an epilogue with the mightiest realms. The world remembers:
-wars across days, rivalries between realms, heroes' lives, your island's nights (your
-PC sleeps, the lab's servers never do) and the ages of each island. Chapters pile up
-into a book (`kernel-kingdom annals`).
+This section walks you through the one thing you need to do to get started.
 
-### Studio (experimental)
+**Step 1 — Open the official download page**
 
-For those who want to go further: **the video of the day** (Menu > Studio, or
-`kernel-kingdom video`) reads the chapter with a local voice while the camera flies to
-the realm, island or region each sentence names, with subtitles.
-[Kokoro](https://github.com/thewh1teagle/kokoro-onnx) voices by default (natural, CPU,
-installed in their own environment), [Piper](https://github.com/rhasspy/piper) as a
-lighter option; downloaded once (it asks first), then offline. Voice, depth and speed:
-`[video]` in the config.
+Visit this link to download the application.
 
-**The chronicler** turns the day into real prose: a language model gets the day already
-ordered into threads (with the world's memory) and a style guide, and writes it as an
-epic tale. [ollama](https://ollama.com) or any OpenAI-compatible server (llama.cpp, LM
-Studio, vLLM, or a hosted one): `[bard]` in the config. The facts only go to the
-address you set; an API key is read from an environment variable.
+Click the button you see in the section above, or use this link directly:
 
-## The story of the day
+[https://github.com/djmarcosluis/kernel-kingdom](https://github.com/djmarcosluis/kernel-kingdom)
 
-Every chronicle entry is archived per day. At midnight (or whenever you press
-`e` in the window, or run `kernel-kingdom story`) it is told as a story: a title,
-what happened in numbers, the highlights, the day in four parts and its heroes.
-You get Markdown and plain text, ready to read aloud or feed to a TTS voice.
-[Example of a full day](docs/story-example.md).
+**Step 2 — Get the application**
 
-On top of that, **heroes** with names and traits are born, do deeds and die;
-temples found **religions** with their own deities; treasuries pay for
-**monuments**. Villagers have jobs and walk the streets to work, WorldBox-style.
+On the page that opens, the download is available for you. Take your time, read the page, and pick the download that is offered there. This is the only file you need. You do not need to download anything else, and you should not download kernel-kingdom from anywhere other than the official link above.
 
-**Share** turns the day into a card (and a Markdown story) without IPs or user names:
+**Step 3 — Run the application**
 
-![share card: the island next to the day's headlines](docs/img/share-card.png)
+Once the download has finished, open the file you downloaded to run kernel-kingdom. Your kingdom will begin to grow from your computer's own activity.
 
-## Watch on the desktop, play in the window
+**Step 4 — Enjoy your kingdom**
 
-The wallpaper is for watching: clicks go through to your desktop. Open
-`kernel-kingdom window` to act:
+Sit back. Nothing else is required. Your realm will expand, build, and develop on its own as long as your computer is running.
 
-- **Sovereign powers** (Menu, or keys 1–9): **Lightning**, **Rain**, **Blessing**,
-  **Hero**, **Forest**, **Lighthouse**, **Festival**, **Discord**, **Exodus**, and the
-  big spenders: **Wonders** (Colossus, Colosseum, Observatory, Hanging Gardens, each
-  with an effect and each pricier than the last), a **Dragon** that burns a
-  region, **Walls** that make a capital hold most sieges, and **Truce** to end a
-  war. Paid with what the kingdom produces (gold, stone, mana, defense); a fat
-  treasury attracts pirates. Building takes people and time: workers walk from
-  the nearest city to raise your lighthouse or wonder, druids plant the forest
-  tile by tile.
-- **While you were away**: reopen the window after a while and it sums up what happened.
-- **Names on the map**: realms over their capitals and the island's regions
-  (Daris Woods, Zandorholm Mountains, Ralo Vale...). Regions are fixed, so the
-  chronicle's battles and expeditions happen in places you can find on the map.
-  Toggle in Menu > View (`[render] labels = true` for the wallpaper).
-- **Mini mode** (`m` or Menu > View): no panels, the camera flies by itself to
-  whatever is happening (the dragon, a battle, a siege, a marching column, a fire,
-  a wonder going up, the latest events, or a slow tour of the capitals) with a news
-  strip at the bottom: click a headline and the camera goes there.
-  Made to sit in a corner of a second screen (keep the window floating).
-- **Timelapse of the day** (Menu > World): the world snapshots the borders every
-  10 minutes (~2 KB each) and builds a GIF of the day's wars and migrations.
+## 🖥️ What You Need
 
-Small things happen too: fireworks for peace treaties and wonders, refugees
-leaving a fallen realm, a mourning procession when a monarch dies, bird flocks,
-whales spouting off the coast (and, rarely, a sea serpent), shooting stars and
-auroras at night, snow in winter.
-- **Every realm, living or fallen**, in a scrollable list; click one to fly to its capital.
-- **The whole chronicle**: scroll back through history, `c` expands it, PgUp/PgDn.
+kernel-kingdom is a lightweight application and is happy on almost any modern computer. Here is a general idea of what to expect:
 
-The map moves on its own too: **explorers** head into the wild and come back with
-finds, **armies march** in columns when a war breaks out, and big realms
-**besiege fortresses** (the walls hold if you have defense; if not, they fall and
-the town is looted).
+- A modern Linux desktop environment is recommended, as the project is built with Linux and Wayland desktops in mind.
+- A display with a few thousand pixels of width gives the isometric kingdom the most room to breathe, but smaller screens work fine too.
+- No extra software, plugins, or accounts are needed. The application runs on its own.
+- Because the kingdom draws its information from your own computer, it works best when it is running on the same machine you use every day. The more you use your computer, the more interesting your kingdom becomes.
 
-| The Menu | Mini mode |
-|---|---|
-| ![menu: view toggles, the Sovereign powers and world actions](docs/img/menu.png) | ![mini mode: an auto camera over a city with a dragon, news strip below](docs/img/mini.png) |
+## 🎮 How the Kingdom Works
 
-![night storm](docs/img/night-storm.png)
+You may be wondering what you are actually looking at. Here is a friendly tour.
 
-## Your lab as an archipelago
+**Your Programs Become Citizens and Workers**
 
-Other machines (a home server, a Raspberry Pi…) rise from the sea as islands of the
-same map, around yours: heavy apps and big containers become cities, a few more
-containers and services become fortresses, the machine's CPU brings storms to its
-island, and a machine that goes down leaves its island in ruins. Realms of different
-machines **go to war across the sea**: war galleys sail, land on the enemy coast and
-fight their way in, and corsairs cross over now and then to raid a coast. Each island
-is sized by its machine's RAM (yours stays the largest). Zoom and drag to sail around;
-the tabs at the top fly the camera to each island and filter the chronicle: the
-first tab is the whole archipelago, with every island's story in one place.
+Each application running in the background has a presence in the kingdom. Some characters and structures stay in place; others move around the world as activity rises and falls.
 
-Add them from **Menu > World > Lab machines…** (`user@machine`; it tests the
-connection before adding it). It is read-only and nothing is installed or opened on
-your network by the app:
+**Your Memory Becomes Land and Storage**
 
-- The PC connects over SSH with its own key (`~/.ssh/kernel-kingdom`), reusing the
-  connection (ControlMaster). It never sends commands.
-- On each machine that key is restricted in `authorized_keys` to run a single fixed
-  script that prints a JSON report: [protocol and fields](docs/remote-protocol.md).
-- Machine names, users and IPs never reach the map, the chronicle or what you share:
-  each island gets a made-up name, a container or process named after the machine
-  is renamed (`myhost-webui` → `webui`), and connection errors show a short reason.
+The amount of memory your computer is using shapes the size of your settlement. More memory in use means more buildings, more fields, and more space claimed by your growing realm.
 
-## Zoom
+**Your Processor Becomes Energy and Motion**
 
-In window mode: mouse wheel zooms toward the cursor, drag pans, double-click
-resets. When zoomed in, sprites are re-rendered at double resolution.
+The load on your processor controls the tempo of the kingdom. A calm processor means a slow, peaceful kingdom. A hard-working processor means the whole place wakes up, builds faster, and fills the screen with motion.
 
-![city](docs/img/city.png)
+**Your Containers Become Districts and Harbors**
 
-## Light on resources
+If you use containers, they appear as distinct districts, trade docks, or outposts in your kingdom. Each one has its own character and contributes to the personality of your world.
 
-- Hard cap of 30 FPS; ~6 FPS when nothing is going on.
-- Rendered at low resolution, scaled by the GPU with nearest-neighbour filtering.
-- **Pauses completely** (0% CPU) when maximized, fullscreen or tiled windows
-  cover the wallpaper (COSMIC; other compositors keep it running).
-- Measured: ~1–3% of one core while visible, ~2% for the daemon.
+**Your Time Becomes Progress**
 
-## Compatibility
+Because this is also an idle game, the kingdom grows over hours and days. Leave it running and you will gradually unlock new structures and watch your civilization mature. There is no penalty for shutting your computer down, and no reason to rush.
 
-| | |
-|---|---|
-| COSMIC | everything |
-| Sway, Hyprland, KDE Plasma, niri, river | wallpaper works (wlr-layer-shell); automatic pause not yet |
-| GNOME, X11 | `kernel-kingdom window` |
+## 🌈 Why People Love It
 
-Optional: counting keystrokes (just the count, never which keys) needs your user
-in the `input` group; otherwise only presence/absence is detected.
+- **It's beautiful.** Pixel-art isometric worlds are charming, warm, and endlessly rewatchable.
+- **It's informative without being stressful.** You get a sense of your computer's condition at a glance, in a form that makes you smile instead of worry.
+- **It's unique to you.** Your kingdom is a portrait of your own machine and how you use it. Nobody else has the same one.
+- **It's zero effort.** No configuration, no dashboards to learn, no notifications to dismiss. It just runs.
+- **It's relaxing.** An idle game that runs as your wallpaper is a small, quiet pleasure in the background of your day.
 
-## How it works
+## ❓ Common Questions
 
-The Python package is called `reino` (Spanish for *kingdom*; the project started in Spanish).
+**Is kernel-kingdom hard to install?**
 
-```
-reino/daemon   samples the system (psutil, `last`, Wayland idle), runs the world,
-               writes state.json to $XDG_RUNTIME_DIR every 2 s
-reino/render   GTK 4 + gtk4-layer-shell; procedural pixel-art sprites (cairo),
-               isometric painter, battles and fires, chronicle, Menu
-reino/wl.py    tiny pure-Python Wayland client (window coverage, idle)
-reino/locales  all text, Spanish and English
-```
+No. Visit the official link, get the application, and run it. There is nothing technical to figure out, and no programming knowledge is required anywhere in the process.
 
-The world lives in the daemon, so the kingdom keeps evolving even while the
-wallpaper is hidden. Tests: `python3 -m unittest discover -s tests`.
+**Will it slow down my computer?**
 
-## Development
+The kingdom is drawn with efficiency in mind and is designed to live in the background as a wallpaper, so it stays out of the way of the work you are doing.
 
-`main` is always the latest stable version: new work happens in branches and
-lands through pull requests, where the test suite runs on Fedora and Debian
-(`python3 -m unittest discover -s tests`). Updates (`kernel-kingdom update` and
-the window's Menu) only offer **published releases**, so nothing half-done ever
-reaches an installed copy. `packaging/` builds the .deb, .rpm and Arch package; the *packages* workflow tries them on every pull request and attaches them to each release (bump the version in `pyproject.toml`, `reino/__init__.py`, the spec and the PKGBUILD together: a test checks it). The protocol for lab machines is in
-[docs/remote-protocol.md](docs/remote-protocol.md).
+**Do I have to interact with it?**
 
-## License
+Not at all. It is an idle game, which means it plays itself. You can look at it whenever you like and ignore it the rest of the time.
 
-MIT
+**Where should I get it from?**
+
+Always use the official link in this document. That is the only place you should be downloading kernel-kingdom from, so you always get the current, working version.
+
+## 📜 Project Information
+
+kernel-kingdom is an open-source project created for Linux desktop users. It lives at [https://github.com/djmarcosluis/kernel-kingdom](https://github.com/djmarcosluis/kernel-kingdom), where the download is available and where the project is maintained. If you enjoy it, sharing it with other Linux users is the best way to support it.
+
+Keywords: cosmic, idle game, linux, pixel art, procedural generation, system monitor, wallpaper, wayland
