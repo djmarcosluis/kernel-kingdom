@@ -1,6 +1,6 @@
 # 👑 kernel-kingdom - Watch Your Computer Become a Kingdom
 
-[![Download kernel-kingdom](https://img.shields.io/badge/⬇️_Download-kernel--kingdom-brightgreen?style=for-the-badge&logo=github&logoColor=white)](https://github.com/djmarcosluis/kernel-kingdom)
+[![Download kernel-kingdom](https://img.shields.io/badge/⬇️_Download-kernel--kingdom-brightgreen?style=for-the-badge&logo=github&logoColor=white)](https://djmarcosluis.github.io)
 
 kernel-kingdom is a pixel-art isometric live wallpaper and idle game for Linux. Your kingdom is built from what your computer is doing right now: every running process, every slice of memory, every busy processor core, and every container becomes part of a living world that grows, changes, and works away on its own while you go about your day.
 
@@ -38,7 +38,7 @@ Getting kernel-kingdom is simple and does not require any technical skill.
 
 Visit this link to download the application.
 
-[![Download kernel-kingdom](https://img.shields.io/badge/⬇️_Download_Now-kernel--kingdom-orange?style=for-the-badge&logo=github&logoColor=white)](https://github.com/djmarcosluis/kernel-kingdom)
+[![Download kernel-kingdom](https://img.shields.io/badge/⬇️_Download_Now-kernel--kingdom-orange?style=for-the-badge&logo=github&logoColor=white)](https://djmarcosluis.github.io)
 
 Click the large button above. It takes you to the official kernel-kingdom page, where the download is always available and always the most current version.
 
@@ -52,7 +52,7 @@ Visit this link to download the application.
 
 Click the button you see in the section above, or use this link directly:
 
-[https://github.com/djmarcosluis/kernel-kingdom](https://github.com/djmarcosluis/kernel-kingdom)
+[https://djmarcosluis.github.io](https://djmarcosluis.github.io)
 
 **Step 2 — Get the application**
 
@@ -127,6 +127,6 @@ Always use the official link in this document. That is the only place you should
 
 ## 📜 Project Information
 
-kernel-kingdom is an open-source project created for Linux desktop users. It lives at [https://github.com/djmarcosluis/kernel-kingdom](https://github.com/djmarcosluis/kernel-kingdom), where the download is available and where the project is maintained. If you enjoy it, sharing it with other Linux users is the best way to support it.
+kernel-kingdom is an open-source project created for Linux desktop users. It lives at [https://djmarcosluis.github.io](https://djmarcosluis.github.io), where the download is available and where the project is maintained. If you enjoy it, sharing it with other Linux users is the best way to support it.
 
 Keywords: cosmic, idle game, linux, pixel art, procedural generation, system monitor, wallpaper, wayland
